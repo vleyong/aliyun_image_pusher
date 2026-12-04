@@ -1,1 +1,3 @@
-openmetadata/db:2.0.1
+openmetadata_db:2.1.1
+openmetadata_server:2.1.1
+openmetadata_ingestion:2.1.1
