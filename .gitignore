@@ -1,0 +1,11 @@
+# Local secrets and credentials (never commit!)
+.env
+.env.*
+!.env.example
+
+# Private local image list (for local server sync without touching public images.txt)
+images.local.txt
+
+# Local logs and temporary files
+*.log
+.DS_Store
