@@ -1,6 +1,18 @@
 # 更新日志 (Changelog)
 
-## [v1.2.0] - 2026-01-27 (当前版本)
+## [Unreleased]
+
+### 🚀 新增 (Added)
+- **本地服务器私有运行**：抽离核心同步脚本 `scripts/sync.sh`，支持通过 `.env` + `images.local.txt` 在自有服务器直接运行同步（支持 `--dry-run` 预览，本地无 `skopeo` 时自动回退到 Docker 镜像 `quay.io/skopeo/stable`）。
+- **敏感信息隔离**：新增 `.gitignore` 与 `.env.example`，确保本地凭据和私有镜像清单不会被误提交到 Git。
+
+### 🔧 优化 (Changed)
+- **工作流复用**：`.github/workflows/docker.yaml` 改为直接调用 `scripts/sync.sh`，统一本地与 CI 的同步逻辑。
+- **文档对齐**：更新 `README.md`，同步官方镜像去前缀规则、多架构 `--platform=` 支持、`skopeo` 直传及可选 Docker Hub 凭据说明。
+
+---
+
+## [v1.2.0] - 2026-01-27
 
 ### 🚀 新增 (Added)
 - **运维自动化告警**：集成飞书 Webhook 通知。任务执行后自动发送精简的富文本通知卡片。
